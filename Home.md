@@ -30,7 +30,7 @@ This triggers a Docker deployment of the Curity Identity Server, so a license fi
 Detailed tests are then run against the plugin, with different configurations:
 
 ```bash
-export LICENSE_FILE_PATH
+export LICENSE_FILE_PATH=~/Desktop/license.json
 ./test.sh
 ```
 
