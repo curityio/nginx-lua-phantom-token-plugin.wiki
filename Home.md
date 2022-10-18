@@ -104,7 +104,7 @@ Or use Docker to deploy Kong and the plugin:
 ```
 
 In both cases the Curity Identity Server and a minimal API are also deployed, for end-to-end testing.\
-Call the API at http://localhost:3000, which will initially return an unauthorized error.\
+Call the API via the gateway at http://localhost:3000, which will initially return an unauthorized error.\
 The gateway logs are visible in the terminal window for troubleshooting.
 
 ```curl
