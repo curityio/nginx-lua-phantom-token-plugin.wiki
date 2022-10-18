@@ -26,7 +26,7 @@ OpenResty will then point to an nginx instance at a path such as this.
 
 The `prove` utility can then be run to execute tests in the project's `t` folder.\
 Ensure that the root `test.sh` points to your OpenResty root location, then run the script.\
-This triggers a Docker deployment of the Curity Identity Server, so a license file is needed.\
+This triggers a Docker deployment of the Curity Identity Server, so a license file is also needed.\
 Detailed tests are then run against the plugin, with different configurations:
 
 ```bash
@@ -45,16 +45,14 @@ location /t {
     rewrite_by_lua_block {
 
         local config = {
-            cookie_name_prefix = 'example',
-            encryption_key = '4e4636356d65563e4c73233847503e3b21436e6f7629724950526f4b5e2e4e50',
-            trusted_web_origins = {
-                'http://www.example.com'
-            },
-            cors_enabled = true
+            introspection_endpoint = 'https://login.example.com/oauth/v2/oauth-introspect',
+            client_id = 'introspection-client',
+            client_secret = 'Password1',
+            token_cache_seconds = 900
         }
 
-        local oauthProxy = require 'resty.oauth-proxy'
-        oauthProxy.run(config)
+        local phantomTokenPlugin = require 'resty.phantom-token'
+        phantomTokenPlugin.execute(config)
     }
     
     proxy_pass http://localhost:1984/target;
