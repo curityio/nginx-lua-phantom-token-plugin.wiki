@@ -104,14 +104,23 @@ Or use Docker to deploy Kong and the plugin:
 ```
 
 In both cases the Curity Identity Server and a minimal API are also deployed, for end-to-end testing.\
-Call the API via the gateway at http://localhost:3000, which will initially return an unauthorized error.\
-The gateway logs are visible in the terminal window for troubleshooting.
+Call the API via the gateway at http://localhost:3000:
 
-```curl
-AT_COOKIE='AcYBf995tTBVsLtQLvOuLUZXHm2c-XqP8t7SKmhBiQtzy5CAw4h_RF6rXyg6kHrvhb8x4WaLQC6h3mw6a3O3Q9A'
+```bash
+OPAQUE_ACCESS_TOKEN='42665300-efe8-419d-be52-07b53e208f46'
 curl -i -X GET http://localhost:3000/api \
--H "origin: http://www.example.com" \
--H "cookie: example-at=$AT_COOKIE"
+-H "Authorization: Bearer $OPAQUE_ACCESS_TOKEN"
+```
+
+This will return an unauthorized error with a response similar to this.\
+The gateway logs will be visible in the terminal window for troubleshooting.
+
+```text
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+WWW-Authenticate: Bearer
+
+{"code":"unauthorized","message":"Missing, invalid or expired access token"}
 ```
 
 ## Run HTTP Smoke Tests
