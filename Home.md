@@ -6,7 +6,7 @@ If you are interested in extending the plugin, the same instructions can be foll
 ## Prerequisites
 
 A Perl test framework is used that runs against NGINX with the LUA module enabled.\
-On macOS is so this by installing OpenResty, the plugin dependencies and the test framework.\
+On macOS, the easiest setup is to install OpenResty, the plugin dependencies and the test framework.\
 Also ensure that Docker is installed, since it is used for deployment and testing:
 
 ```bash
@@ -132,7 +132,7 @@ Update them to the new version, eg 2.0.0, then rename the rockspec files.\
 Then check changes into GitHub, then create a new tag:
 
 ```
-git tag v2.0.0
+git tag v2.0.0 -m "A message containing details for this release"
 git push --tags
 ```
 
