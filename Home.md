@@ -6,6 +6,7 @@ If you are interested in extending the plugin, the same instructions can be foll
 ## Prerequisites
 
 A Perl test framework is used that runs against NGINX with the LUA module enabled.\
+See the [Test::Nginx](https://metacpan.org/pod/Test::Nginx) and [OpenResty Testing](https://openresty.gitbooks.io/programming-openresty/content/testing/preparing-tests.html) docs to understand syntax.\
 On macOS, the easiest setup is to install OpenResty, the plugin dependencies and the test framework.\
 Also ensure that Docker is installed, since it is used for deployment and testing:
 
