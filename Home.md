@@ -69,7 +69,7 @@ location /target {
 If one test out of many is failing, then edit the Makefile to run a single file instead of `*.t`:
 
 ```text
-prove -v -f t/http_get.t
+prove -v -f t/api_requests.t
 ```
 
 Then add the `ONLY` directive to limit test execution to the single test that is failing:
