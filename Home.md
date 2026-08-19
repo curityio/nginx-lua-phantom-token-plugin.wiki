@@ -15,6 +15,7 @@ brew install openresty/brew/openresty
 opm install ledgetech/lua-resty-http
 opm install SkyLothar/lua-resty-jwt
 sudo cpan Test::Nginx
+sudo cpan Test::Nginx::Socket
 ```
 
 OpenResty will then point to an nginx instance at a path such as this.
