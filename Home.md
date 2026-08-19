@@ -21,7 +21,7 @@ sudo cpan Test::Nginx::Socket
 OpenResty will then point to an nginx instance at a path such as this.
 
 ```text
-/usr/local/Cellar/openresty/1.25.3.1_1/nginx/sbin
+/opt/homebrew/opt/openresty/nginx/sbin
 ```
 
 ## Run Unit Tests
